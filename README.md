@@ -57,7 +57,10 @@ Use two button contacts that connect only while pressed. The sketch enables inte
    ```
 
 3. Open **Tools → Board → Boards Manager**. Install **esp32 by Espressif Systems**, version **2.0.17**. Select **Tools → Board → esp32 → ESP32 Dev Module**.
-4. Download **Source code (zip)** from [T-vK ESP32 BLE Mouse v0.3.1](https://github.com/T-vK/ESP32-BLE-Mouse/releases/tag/0.3.1). In the IDE choose **Sketch → Include Library → Add .ZIP Library…** and select that ZIP. The sketch reads the gyro directly with the bundled Wire library. These are all the software dependencies.
+4. Download **Source code (zip)** from [T-vK ESP32 BLE Mouse v0.3.1](https://github.com/T-vK/ESP32-BLE-Mouse/releases/tag/0.3.1). In the IDE choose **Sketch → Include Library → Add .ZIP Library…** and select that ZIP.
+
+   **Why this library?** It lets the ESP32 pair with a computer as a standard Bluetooth Low Energy mouse (HID), so the computer can use its built-in mouse support. The sketch reads wrist rotation from the gyro using `Wire` and calculates how far the pointer should move. It then calls `mouse.move(dx, dy)` to send that movement over Bluetooth. `mouse.press()` and `mouse.release()` handle clicks and dragging, and the wheel argument in `mouse.move(0, 0, wheel)` sends scrolling. Version 0.3.1 is pinned so you can reproduce the build with ESP32 board package 2.0.17.
+
 5. Download this repository using **Code → Download ZIP** and extract it. Choose **File → Open → AirMouse6500 → AirMouse6500.ino**.
 6. Choose **Tools → Port**. Select the port that appears when the board is plugged in. The prototype used **COM7**. Windows assigns the actual number. If no port appears, try a known data cable, then look in **Device Manager → Ports (COM & LPT)** or **Other devices**. If the USB bridge lacks a driver, match its marking to the manufacturer's driver: [Silicon Labs CP210x](https://www.silabs.com/developer-tools/usb-to-uart-bridge-vcp-drivers) or [WCH CH340/CH341](https://www.wch-ic.com/downloads/CH341SER_EXE.html). A working COM port already has a usable driver.
 7. Click **✓ Verify**, then **→ Upload**. Wait for **Done uploading**. Open **Tools → Serial Monitor**, select **115200 baud**, place the sensor still on a table and tap **EN/Reset** once.
