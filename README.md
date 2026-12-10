@@ -2,7 +2,7 @@
 
 ![Gold motion trace beside the project title](assets/gold-wave.gif)
 
-Turn your wrist to move a pointer. Four tactile buttons handle left click, right click and scrolling. An ESP-WROOM-32 DevKit sends mouse reports over Bluetooth LE, while a single 9 V battery powers the handheld assembly through a fixed 5 V USB buck converter.
+Control your computer by turning your wrist. This handheld Bluetooth mouse pairs an ESP32 with an MPU-6500 gyroscope for pointer movement. Four buttons let you click, drag and scroll, and a red LED shows pairing and button activity. The portable design uses a 9 V battery and a 5 V buck converter.
 
 [Arduino sketch](AirMouse6500/AirMouse6500.ino) · [Full-size wiring diagram](assets/wiring-9v.png)
 
